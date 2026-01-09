@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de Evidências - Incidente de Conta</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { 
+            font-family: 'Roboto', sans-serif; 
+            font-size: 12pt; 
+            background-color: #e7e6e6; 
+            padding: 20px; 
+        }
+        .form-container { 
+            background: rgb(243, 242, 242); 
+            padding: 40px; 
+            border-radius: 4px; 
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1); 
+            max-width: 950px;
+            margin: auto;
+        }
+        label, .form-check-label, p { 
+            font-weight: bold; 
+        }
+        /* Estilo dos Títulos e Barras */
+        h4.section-title { 
+            background-color: #666666; 
+            color: #ffffff; 
+            padding: 12px; 
+            margin-top: 35px;
+            margin-bottom: 0;
+            font-size: 13pt;
+            text-transform: uppercase;
+        }
+        .title-bar {
+            height: 5px;
+            background-color: #666666;
+            margin-bottom: 20px;
+        }
+        /* Estilização das Caixas de Seleção Quadradas */
+        .form-check-input {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            border-radius: 0 !important; /* Força formato quadrado */
+            margin-top: 0;
+            vertical-align: middle;
+        }
+        .form-check {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-right: 20px;
+        }
+        .form-check-label {
+            line-height: 20px;
+        }
+        /* Ajuste de inputs e fontes */
+        .form-control, .form-select {
+            font-size: 12pt;
+            font-weight: bold;
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container form-container">
+    <h2 class="text-center mb-2">FORMULÁRIO DE REGISTRO DE EVIDÊNCIAS</h2>
+    <p class="text-center text-muted mb-4" style="font-weight: normal;">Este formulário garante a padronização dos dados para auditorias e relatórios pós-incidente. Preencha durante ou logo após as ações de resposta.</p>
+
+    <form id="incidentForm">
+        
+        <h4 class="section-title">1. IDENTIFICAÇÃO INICIAL</h4>
+        <div class="title-bar"></div>
+        
+        <div class="mb-3">
+            <label class="form-label">Analista Responsável:</label>
+            <input type="text" id="analista" class="form-control" placeholder="Escreva aqui">
+        </div>
+        <div class="mb-3">
+            <label class="form-label">ID do Incidente (Chamado):</label>
+            <input type="text" id="incidente_id" class="form-control" placeholder="Escreva aqui">
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Conta Afetada (UPN/Login):</label>
+            <input type="email" id="conta" class="form-control" placeholder="usuario@empresa.com">
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Nível de Privilégio:</label>
+            <select id="privilegio" class="form-select">
+                <option>Usuário Padrão</option>
+                <option>Administrador</option>
+                <option>Conta de Serviço</option>
+            </select>
+        </div>
+
+        <h4 class="section-title">2. LINHA DO TEMPO E DETECÇÃO</h4>
+        <div class="title-bar"></div>
+        
+        <div class="row mb-3 align-items-center">
+            <div class="col-md-4"><label class="form-label mb-0">Data e Hora da Detecção:</label></div>
+            <div class="col-md-4"><input type="date" id="data_deteccao" class="form-control"></div>
+            <div class="col-md-4"><input type="time" id="hora_deteccao" class="form-control"></div>
+        </div>
+
+        <div class="mb-3 align-items-center">
+            <label class="form-label me-3">A conta foi bloqueada?</label>
+            <div class="form-check">
+                <input class="form-check-input" type="radio" name="bloqueio" id="b_sim" value="SIM">
+                <label class="form-check-label" for="b_sim">SIM</label>
+            </div>
+            <div class="form-check">
+                <input class="form-check-input" type="radio" name="bloqueio" id="b_nao" value="NÃO">
+                <label class="form-check-label" for="b_nao">NÃO</label>
+            </div>
+        </div>
+
+        <div class="row mb-3 align-items-center">
+            <div class="col-md-4"><label class="form-label mb-0">Horário exato da contenção:</label></div>
+            <div class="col-md-4"><input type="date" id="data_contencao" class="form-control"></div>
+            <div class="col-md-4"><input type="time" id="hora_contencao" class="form-control"></div>
+        </div>
+
+        <h4 class="section-title">3. INVESTIGAÇÃO E ANÁLISE</h4>
+        <div class="title-bar"></div>
+        
+        <div class="mb-3">
+            <label class="form-label">Vetor de Ataque Provável:</label>
+            <input type="text" id="vetor" class="form-control" placeholder="Escreva aqui">
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Endereço IP de Origem Malicioso:</label>
+            <input type="text" id="ip_origem" class="form-control" placeholder="Escreva aqui">
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Sistemas acessados pelo invasor:</label>
+            <textarea id="sistemas" class="form-control" rows="2" placeholder="Escreva aqui"></textarea>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Evidências coletadas (Logs):</label>
+            <textarea id="logs" class="form-control" rows="2" placeholder="Escreva aqui"></textarea>
+        </div>
+
+        <h4 class="section-title">4. AÇÕES DE ERRADICAÇÃO</h4>
+        <div class="title-bar"></div>
+        
+        <div class="mb-3">
+            <label class="form-label d-block">Todas as sessões ativas foram encerradas?</label>
+            <div class="form-check">
+                <input type="radio" class="form-check-input" name="sess" id="s1" value="SIM"> <label class="form-check-label" for="s1">SIM</label>
+            </div>
+            <div class="form-check">
+                <input type="radio" class="form-check-input" name="sess" id="s2" value="NÃO"> <label class="form-check-label" for="s2">NÃO</label>
+            </div>
+        </div>
+        <div class="mb-3">
+            <label class="form-label d-block">A senha foi redefinida com complexidade?</label>
+            <div class="form-check">
+                <input type="radio" class="form-check-input" name="pw" id="p1" value="SIM"> <label class="form-check-label" for="p1">SIM</label>
+            </div>
+            <div class="form-check">
+                <input type="radio" class="form-check-input" name="pw" id="p2" value="NÃO"> <label class="form-check-label" for="p2">NÃO</label>
+            </div>
+        </div>
+        <div class="mb-3">
+            <label class="form-label d-block">O Segundo Fator de Autenticação foi revisado?</label>
+            <div class="form-check">
+                <input type="radio" class="form-check-input" name="mfa" id="m1" value="SIM"> <label class="form-check-label" for="m1">SIM</label>
+            </div>
+            <div class="form-check">
+                <input type="radio" class="form-check-input" name="mfa" id="m2" value="NÃO"> <label class="form-check-label" for="m2">NÃO</label>
+            </div>
+        </div>
+        <div class="mb-3">
+            <label class="form-label d-block">Chaves de acesso remoto foram revogadas?</label>
+            <div class="form-check">
+                <input type="radio" class="form-check-input" name="ssh" id="c1" value="SIM"> <label class="form-check-label" for="c1">SIM</label>
+            </div>
+            <div class="form-check">
+                <input type="radio" class="form-check-input" name="ssh" id="c2" value="NÃO"> <label class="form-check-label" for="c2">NÃO</label>
+            </div>
+        </div>
+
+        <h4 class="section-title">5. CONCLUSÃO E IMPACTO</h4>
+        <div class="title-bar"></div>
+        
+        <div class="mb-3">
+            <label class="form-label d-block">Classificação Final de Impacto:</label>
+            <div class="form-check"><input type="radio" class="form-check-input" name="imp" value="Baixo"> <label class="form-check-label">Baixo</label></div>
+            <div class="form-check"><input type="radio" class="form-check-input" name="imp" value="Médio"> <label class="form-check-label">Médio</label></div>
+            <div class="form-check"><input type="radio" class="form-check-input" name="imp" value="Alto"> <label class="form-check-label">Alto</label></div>
+            <div class="form-check"><input type="radio" class="form-check-input" name="imp" value="Crítico"> <label class="form-check-label">Crítico</label></div>
+        </div>
+        <div class="mb-3 mt-4">
+            <label class="form-label d-block">Houve vazamento de dados pessoais?</label>
+            <div class="form-check">
+                <input type="radio" class="form-check-input" name="vaz" id="v1" value="SIM"> <label class="form-check-label" for="v1">SIM</label>
+            </div>
+            <div class="form-check">
+                <input type="radio" class="form-check-input" name="vaz" id="v2" value="NÃO"> <label class="form-check-label" for="v2">NÃO</label>
+            </div>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Se SIM, descreva:</label>
+            <textarea id="vaz_desc" class="form-control" rows="2" placeholder="Escreva aqui"></textarea>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">OBSERVAÇÕES ADICIONAIS:</label>
+            <textarea id="obs" class="form-control" rows="3" placeholder="Escreva aqui"></textarea>
+        </div>
+
+        <div class="d-grid gap-3 mt-5 d-md-flex justify-content-md-center">
+            <button type="button" onclick="gerarMarkdown()" class="btn btn-dark px-5">GERAR RELATÓRIO EM MARKDOWN</button>
+            <button type="reset" class="btn btn-outline-secondary px-5">LIMPAR FORMULÁRIO</button>
+        </div>
+    </form>
+    
+    <div class="mt-5 border-top pt-3 text-center">
+        <p class="text-muted" style="font-weight: normal; font-size: 10pt;">
+            Instruções: Após o preenchimento, exporte os dados e anexe ao ticket oficial para manter a integridade da cadeia de custódia.
+        </p>
+    </div>
+</div>
+
+<script>
+function gerarMarkdown() {
+    const getVal = (id) => document.getElementById(id).value || "---";
+    const getRadio = (name) => {
+        const res = document.querySelector(`input[name="${name}"]:checked`);
+        return res ? res.value : "Não selecionado";
+    };
+
+    let md = `# FORMULÁRIO DE REGISTRO DE EVIDÊNCIAS\n\n`;
+    md += `## 1. IDENTIFICAÇÃO INICIAL\n`;
+    md += `- **Analista:** ${getVal('analista')}\n`;
+    md += `- **ID Chamado:** ${getVal('incidente_id')}\n`;
+    md += `- **Conta Afetada:** ${getVal('conta')}\n`;
+    md += `- **Nível de Privilégio:** ${getVal('privilegio')}\n\n`;
+
+    md += `## 2. LINHA DO TEMPO E DETECÇÃO\n`;
+    md += `- **Data/Hora Detecção:** ${getVal('data_deteccao')} às ${getVal('hora_deteccao')}\n`;
+    md += `- **Conta Bloqueada:** ${getRadio('bloqueio')}\n`;
+    md += `- **Contenção Final:** ${getVal('data_contencao')} às ${getVal('hora_contencao')}\n\n`;
+
+    md += `## 3. INVESTIGAÇÃO E ANÁLISE\n`;
+    md += `- **Vetor de Ataque:** ${getVal('vetor')}\n`;
+    md += `- **IP Origem Malicioso:** ${getVal('ip_origem')}\n`;
+    md += `- **Sistemas Acessados:** ${getVal('sistemas')}\n`;
+    md += `- **Logs/Evidências Coletadas:** ${getVal('logs')}\n\n`;
+
+    md += `## 4. AÇÕES DE ERRADICAÇÃO\n`;
+    md += `- **Sessões Encerradas:** ${getRadio('sess')}\n`;
+    md += `- **Senha Redefinida:** ${getRadio('pw')}\n`;
+    md += `- **MFA Revisado:** ${getRadio('mfa')}\n`;
+    md += `- **Chaves SSH/Remotas Revogadas:** ${getRadio('ssh')}\n\n`;
+
+    md += `## 5. CONCLUSÃO E IMPACTO\n`;
+    md += `- **Classificação Impacto:** ${getRadio('imp')}\n`;
+    md += `- **Vazamento de Dados:** ${getRadio('vaz')}\n`;
+    md += `- **Descrição Vazamento:** ${getVal('vaz_desc')}\n`;
+    md += `- **Observações Adicionais:** ${getVal('obs')}\n`;
+
+    const blob = new Blob([md], { type: "text/markdown" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `Registro_Incidente_${getVal('incidente_id')}.md`;
+    a.click();
+}
+</script>
+</body>
+</html>
